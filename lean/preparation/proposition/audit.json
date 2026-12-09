@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+      "clause": "graph-domain",
+      "conclusion": "The edges give exactly the Cartesian product in §1, including the C₂ convention in §3.",
+      "definitions": "The first disjunct fixes the cycle coordinate and makes the path coordinates differ by one. The second fixes the path coordinate and uses distinct cyclic successor positions in either direction.",
+      "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+      "hypotheses": "The target only evaluates the cycle at c = 4n+2 ≥ 2.",
+      "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+      "quantifiers": "For all m and each c in scope, the graph uses Fin m × Fin c.",
+      "scope_and_credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+      "clause": "witten-index",
+      "conclusion": "The signed sum is one minus the unreduced Euler characteristic used on p. 2.",
+      "definitions": "The filter checks absence of an edge for every pair in the subset. A nonempty independent set of cardinality s is a face of dimension s−1.",
+      "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+      "hypotheses": "The empty set is independent and contributes +1.",
+      "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+      "quantifiers": "The powerset enumerates every finite vertex subset exactly once.",
+      "scope_and_credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+      "clause": "height-series",
+      "conclusion": "The series represents the generating function defined on p. 2.",
+      "definitions": "PowerSeries.mk builds the ordinary formal series from the coefficients.",
+      "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+      "hypotheses": "The coefficient at height m uses the graph of height m, starting with m = 0.",
+      "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+      "quantifiers": "Each fixed circumference gives a coefficient at every natural height m.",
+      "scope_and_credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+      "clause": "prescribed-denominator",
+      "conclusion": "The exponents start at 8n−2 and decrease by six to 2n+4 when n > 0. The range agrees with floor(c/4) in Theorem 7.6.",
+      "definitions": "The zero-based index i in Lean maps to the source index i+1. The odd c/2 gives 1+t².",
+      "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+      "hypotheses": "All indices satisfy 1 ≤ i+1 ≤ n, so 4n+2−3(i+1) ≥ n+2.",
+      "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+      "quantifiers": "Each n has one product over exactly n indices.",
+      "scope_and_credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+      "clause": "polynomial-numerator",
+      "conclusion": "The cross-multiplied identity expresses precisely the first quotient equality. The numerator is integral because it equals the product of two integral formal series.",
+      "definitions": "The coercions view the prescribed polynomial and h as formal series.",
+      "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+      "hypotheses": "Constant coefficient one makes the prescribed denominator a unit. Common factors may cancel.",
+      "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+      "quantifiers": "For each natural n there is an existential polynomial witness h.",
+      "scope_and_credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9147a6c5cc65b68e76f5b75a650f1bce3e7d40d39183395498ff670418eef84a",
+  "repository": "lean4human/L4H-20261209-005128-06AB-AdamaszekOddHalfCircumferenceDenominator",
+  "reviewer_operation": "site-review-ylG8WZx3gpHbYjpqJRGRUWvvpY3LA_-udLOdKMsB3DU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first equality of Conjecture 1.4, p. 2, uses the §1 definitions of the cylindrical graph, Witten index and height series. The §3 convention gives C₂=P₂. The proof of Theorem 7.6, p. 15, ranges over 1 ≤ i ≤ floor(c/4) and uses c−3i in each exponent before doubling. At c=4n+2 this yields the full range 1 through n and the factor 1+t². The denominator has constant coefficient one and may share factors with the numerator. The integer polynomial witness follows from the integral coefficients of the cross product. The fixed paper attributes the original conjecture and conditional argument to Michał Adamaszek. The pinned TrureTuring declaration supplies the necklace premise used for the affirmative written deduction.",
+  "source_digest": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3",
+  "target_id": "proposition"
+}
