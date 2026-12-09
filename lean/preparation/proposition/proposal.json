@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$P_m$ be the path on $m$ vertices and $C_c$ the cycle on $c$ vertices, with $P_0$ the empty graph and $C_2=P_2$.",
+      "id": "graph-domain",
+      "lean_fragment": "def AdamaszekOddDenominator.adjacent {m c : ℕ}\n    (u v : Fin m × Fin c) : Prop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Z(G)=1-\\chi(\\operatorname{Ind}(G))=\\sum_{S\\text{ independent in }G}(-1)^{|S|}",
+      "id": "witten-index",
+      "lean_fragment": "exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin c)).powerset.filter\n    (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ AdamaszekOddDenominator.adjacent u v),\n    (-1 : ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_c(t)=\\sum_{m=0}^{\\infty}Z(P_m\\times C_c)t^m",
+      "id": "height-series",
+      "lean_fragment": "PowerSeries.mk (fun m => AdamaszekOddDenominator.wittenIndex m c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1+t^2)\\prod_{i=1}^{n}(1-t^{2(4n+2-3i)})",
+      "id": "prescribed-denominator",
+      "lean_fragment": "(1 + Polynomial.X ^ 2) *\n    ∏ i ∈ Finset.range n, (1 - Polynomial.X ^ (2 * (4 * n + 2 - 3 * (i + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, does there exist a polynomial $h_{4n+2}(t)$",
+      "id": "polynomial-numerator",
+      "lean_fragment": "∀ n : ℕ, ∃ h : Polynomial ℤ,\n    (AdamaszekOddDenominator.denominator n : PowerSeries ℤ) *\n      AdamaszekOddDenominator.series (4 * n + 2) = (h : PowerSeries ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8defbaad0f469cbfe2f8ec913c9e8db9685fcbe0",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the first equality at every circumference 4n+2, including C₂, by multiplying the formal series by the prescribed denominator.",
+      "credit": "Michał Adamaszek proposed the first equality in arXiv:1202.1655v2, Conjecture 1.4, and proved the conditional Theorem 7.6. The TrureTuring repository of the Omega Institute proves Conjecture 7.4 in Blueprint Theorem 1.24 and HardSquareNecklacePeriod.result at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "motivation": "Theorem 1.3 locates the possible denominator roots for even cylinders. Conjecture 1.4 prescribes explicit factors for the Witten-index series.",
+      "statement": "For every integer $n\\ge 0$, does there exist a polynomial $h_{4n+2}(t)$ such that the formal generating function of the Witten indices of the cylinders of circumference $4n+2$ satisfies $$f_{4n+2}(t)=\\frac{h_{4n+2}(t)}{(1+t^2)\\prod_{i=1}^{n}(1-t^{2(4n+2-3i)})}$$?",
+      "title": "Adamaszek's Conjecture 1.4 on hard-square denominators for cylinders with odd half-circumference"
+    },
+    "zh": {
+      "contribution": "题目形式化猜想 1.4 的第一个等式。对所有周长 4n+2，包括退化圈 C₂，给定分母与 Witten 指数的形式生成函数相乘后为多项式。",
+      "credit": "Michał Adamaszek 在 arXiv:1202.1655v2 猜想 1.4 提出此等式，并在定理 7.6 给出条件证明。Omega Institute 的 TrureTuring 项目在固定提交的 HardSquareNecklacePeriod.result 中证明其前提猜想 7.4。",
+      "motivation": "定理 1.3 说明偶周长圆柱的生成函数分母根都是单位根。猜想 1.4 给出显式分母因子。",
+      "statement": "对每个整数 $n\\ge 0$，是否都存在多项式 $h_{4n+2}(t)$，使得周长为 $4n+2$ 的圆柱方格图的 Witten 指数的形式生成函数满足 $$f_{4n+2}(t)=\\frac{h_{4n+2}(t)}{(1+t^2)\\prod_{i=1}^{n}(1-t^{2(4n+2-3i)})}$$？",
+      "title": "Adamaszek 关于半周长为奇数的圆柱硬方块生成函数分母的猜想 1.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-005128-06AB-AdamaszekOddHalfCircumferenceDenominator",
+  "review_scope": {
+    "boundary_cases": "The empty grid at m = 0 contributes 1. At n = 0 the circumference is 2, the graph C₂ is P₂, and the prescribed denominator is 1+t². For n > 0 the last exponent is 2n+4.",
+    "correspondence": {
+      "conclusion": "There exists a polynomial h depending on n such that the prescribed denominator times the Witten-index series equals h as a formal power series.",
+      "correspondence": "Finite coordinates and modular successor give the path and cycle edges. Summing the sign of the cardinality over independent sets computes Z. Finset.range n with index i+1 implements the product for source indices 1 through n. The prescribed denominator has constant coefficient 1. Cross multiplication preserves the quotient, and its product with the integral series has integral coefficients.",
+      "definitions": "Pₘ is the m-vertex path and C_c the c-vertex cycle. The graph product is Cartesian. Z is one minus the unreduced Euler characteristic of the independence complex. The coefficient of t^m in f_c is Z(Pₘ × C_c).",
+      "hypotheses": "The sole parameter condition is n ≥ 0 with circumference fixed to 4n+2.",
+      "reviewer": "site-review-ylG8WZx3gpHbYjpqJRGRUWvvpY3LA_-udLOdKMsB3DU",
+      "scope": "This entry covers the first equality of Conjecture 1.4 at circumferences 4n+2, allowing cancellation. The f₄ₙ equality, reduced-denominator root bounds, and necklace return are separate propositions.",
+      "source_statement": "The first displayed equality of Conjecture 1.4 in arXiv:1202.1655v2, p. 2, asserts the given quotient for every n ≥ 0. The product bound follows from Theorem 7.6."
+    },
+    "dependencies": "Target.lean uses Mathlib for finite sets, finite products, polynomials and formal power series. The written deduction uses Adamaszek’s Theorems 7.5–7.6 and the pinned TrureTuring necklace-return theorem. The pattern and generating-function implications remain to be formalized.",
+    "domains": "The height m and denominator parameter n range over natural numbers, and c = 4n+2. Vertex coordinates are elements of Fin m and Fin c. The series coefficients and the polynomial numerator are integers.",
+    "nonvacuity": "Height zero gives the constant coefficient 1 in every series. Every exponent in the product is positive, so the denominator has constant coefficient 1 and is invertible as a formal series. Table 2 gives the concrete case f₂(t)=(1−t)/(1+t²).",
+    "preparer": "site-publication-8defbaad0f469cbfe2f8ec913c9e8db9685fcbe0",
+    "reviewer": "site-review-ylG8WZx3gpHbYjpqJRGRUWvvpY3LA_-udLOdKMsB3DU",
+    "source_sha256": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3",
+    "target_digest": "f84b88caf6ff444975a767ecd739c82e2b1786e4da7ab23e6f0eae32aa6bc454"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michał Adamaszek"
+    ],
+    "locator": "§1, Conjecture 1.4, first displayed equality, p. 2; denominator description p. 3; §3, p. 4; Theorem 7.6, pp. 14–15.",
+    "path": "README.md",
+    "prior_credit": "Michał Adamaszek posed the conjecture and established its conditional implication from Conjecture 7.4 in Theorem 7.6. The Omega Institute's TrureTuring repository proves that premise in its pinned HardSquareNecklacePeriod.result, with proof commentary in Blueprint Theorem 1.24. The two results together yield a complete affirmative written deduction for the first equality of Conjecture 1.4. A full Lean proof of the generating-function statement requires formalizing the pattern-to-series argument and Theorem 7.6, or providing an independent proof.",
+    "revision": "8defbaad0f469cbfe2f8ec913c9e8db9685fcbe0",
+    "sha256": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3"
+  },
+  "source_digest": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3",
+  "sources": {
+    "README.md": {
+      "sha256": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Prod\n\n/-- Edges of the Cartesian product of an m-vertex path and a c-vertex\ncycle. For c = 2 the cycle is the single edge P₂. -/\ndef AdamaszekOddDenominator.adjacent {m c : ℕ}\n    (u v : Fin m × Fin c) : Prop :=\n  (u.2 = v.2 ∧ (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) ∨\n  (u.1 = v.1 ∧ u.2 ≠ v.2 ∧\n    ((u.2.val + 1) % c = v.2.val ∨ (v.2.val + 1) % c = u.2.val))\n\n/-- The alternating sum over all independent vertex sets, including the\nempty set, equals one minus the Euler characteristic. -/\nnoncomputable def AdamaszekOddDenominator.wittenIndex (m c : ℕ) : ℤ := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Fin m × Fin c)).powerset.filter\n    (fun S => ∀ u ∈ S, ∀ v ∈ S, ¬ AdamaszekOddDenominator.adjacent u v),\n    (-1 : ℤ) ^ S.card\n\n/-- The ordinary generating series, beginning with m = 0. -/\nnoncomputable def AdamaszekOddDenominator.series (c : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk (fun m => AdamaszekOddDenominator.wittenIndex m c)\n\n/-- The n decreasing exponents are 8n-2, 8n-8, ..., 2n+4.\nFor n = 0 the product is empty. -/\nnoncomputable def AdamaszekOddDenominator.denominator (n : ℕ) : Polynomial ℤ :=\n  (1 + Polynomial.X ^ 2) *\n    ∏ i ∈ Finset.range n, (1 - Polynomial.X ^ (2 * (4 * n + 2 - 3 * (i + 1))))\n\n/-- Adamaszek, Conjecture 1.4, first displayed equality.\nThe denominator is allowed to have common factors with the numerator. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ h : Polynomial ℤ,\n    (AdamaszekOddDenominator.denominator n : PowerSeries ℤ) *\n      AdamaszekOddDenominator.series (4 * n + 2) = (h : PowerSeries ℤ)\n",
+    "state": "preparing",
+    "target_digest": "f84b88caf6ff444975a767ecd739c82e2b1786e4da7ab23e6f0eae32aa6bc454"
+  },
+  "target_id": "proposition"
+}
