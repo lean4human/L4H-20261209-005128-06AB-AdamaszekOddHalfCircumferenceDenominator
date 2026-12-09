@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-005128-06AB-AdamaszekOddHalfCircumferenceDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, does there exist a polynomial $h_{4n+2}(t)$ such that the formal generating function of the Witten indices of the cylinders of circumference $4n+2$ satisfies $$f_{4n+2}(t)=\\frac{h_{4n+2}(t)}{(1+t^2)\\prod_{i=1}^{n}(1-t^{2(4n+2-3i)})}$$?",
+          "title": "Adamaszek's Conjecture 1.4 on hard-square denominators for cylinders with odd half-circumference",
+          "value": "The conjecture specifies an explicit common denominator for the Witten-index series at all circumferences congruent to two modulo four, refining the rationality and root-of-unity conclusion of Theorem 1.3."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，是否都存在多项式 $h_{4n+2}(t)$，使得周长为 $4n+2$ 的圆柱方格图的 Witten 指数的形式生成函数满足 $$f_{4n+2}(t)=\\frac{h_{4n+2}(t)}{(1+t^2)\\prod_{i=1}^{n}(1-t^{2(4n+2-3i)})}$$？",
+          "title": "Adamaszek 关于半周长为奇数的圆柱硬方块生成函数分母的猜想 1.4",
+          "value": "本猜想为所有周长模四余二的圆柱图的 Witten 指数生成函数给出显式公分母，细化定理 1.3 的有理性及分母根为单位根的结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michał Adamaszek"
+        ],
+        "locator": "§1, Conjecture 1.4, first displayed equality, p. 2; denominator description p. 3; §3, p. 4; Theorem 7.6, pp. 14–15.",
+        "path": "README.md",
+        "prior_credit": "Michał Adamaszek posed the conjecture and established its conditional implication from Conjecture 7.4 in Theorem 7.6. The Omega Institute's TrureTuring repository proves that premise in its pinned HardSquareNecklacePeriod.result, with proof commentary in Blueprint Theorem 1.24. The two results together yield a complete affirmative written deduction for the first equality of Conjecture 1.4. A full Lean proof of the generating-function statement requires formalizing the pattern-to-series argument and Theorem 7.6, or providing an independent proof.",
+        "revision": "8defbaad0f469cbfe2f8ec913c9e8db9685fcbe0",
+        "sha256": "18076dda6e8b4379cad41448577f883e07debc064089671ab45bd48ed0472cf3"
+      },
+      "state": "preparing",
+      "target_digest": "f84b88caf6ff444975a767ecd739c82e2b1786e4da7ab23e6f0eae32aa6bc454"
+    }
+  }
 }
